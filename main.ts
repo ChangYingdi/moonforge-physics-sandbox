@@ -18,6 +18,15 @@ let started = false;
 export function start(): void {
   if (started) return;
   started = true;
+  // Plain Node has no browser DOM, so starting the game would crash
+  // on document access. Only start where a DOM exists; otherwise just
+  // confirm the game module loaded and exit cleanly.
+  if (typeof document === 'undefined') {
+    if (typeof startGame === 'function') {
+      console.log('[tumbleworks] headless: game module loaded, no DOM — skipping start.');
+    }
+    return;
+  }
   startGame();
 }
 
