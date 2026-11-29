@@ -1,0 +1,88 @@
+/* 月球工坊 MOONFORGE — 纯手写样式，零外部依赖 */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0b1026; --panel: #141a38; --panel2: #1b2247;
+  --line: #2c3566; --text: #eef1ff; --muted: #9aa5d6;
+  --accent: #ffd166; --accent2: #7fe3ff; --danger: #ff5d73;
+}
+html, body { height: 100%; }
+body {
+  background: radial-gradient(1200px 600px at 70% -10%, #1c2450 0%, var(--bg) 60%);
+  color: var(--text); font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  overflow: hidden;
+}
+#app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+#topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo { font-size: 30px; line-height: 1; }
+.brand h1 { font-size: 19px; letter-spacing: 1px; white-space: nowrap; }
+.brand h1 span { color: var(--accent); font-size: 13px; letter-spacing: 2px; }
+.brand p { font-size: 11px; color: var(--muted); white-space: nowrap; }
+#stats { display: flex; gap: 8px; }
+.stat {
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+  padding: 5px 12px; text-align: center; min-width: 74px;
+}
+.stat b { display: block; font-size: 17px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stat i { font-style: normal; font-size: 11px; color: var(--muted); }
+#toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch;
+  padding: 8px 12px; background: #10142e; border-bottom: 1px solid var(--line);
+}
+.group {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px;
+}
+.group-label { font-size: 11px; color: var(--muted); margin-right: 2px; }
+.tool, select, #result-close {
+  font: inherit; font-size: 13px; color: var(--text);
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 9px;
+  padding: 7px 10px; cursor: pointer; white-space: nowrap;
+}
+.tool:hover, select:hover { border-color: var(--accent2); }
+.tool.active { background: var(--accent); color: #231a00; border-color: var(--accent); font-weight: 700; }
+.tool.danger { border-color: #6b2430; color: #ffb3bd; }
+.tool.danger:hover { border-color: var(--danger); }
+.tool[aria-pressed="true"] { outline: 2px solid var(--accent2); }
+select { max-width: 210px; }
+.slider { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.slider input { width: 90px; accent-color: var(--accent); }
+#stage-wrap { position: relative; flex: 1; min-height: 0; background: #05070f; }
+#game { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#hint {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  background: rgba(10, 14, 36, .85); border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 16px; font-size: 12.5px; color: var(--muted); pointer-events: none;
+  max-width: 94%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#banner {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  background: rgba(255, 209, 102, .95); color: #231a00; font-weight: 700;
+  padding: 8px 18px; border-radius: 999px; font-size: 15px; box-shadow: 0 4px 24px rgba(0,0,0,.5);
+}
+#result {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: rgba(16, 20, 46, .96); border: 1px solid var(--accent); border-radius: 16px;
+  padding: 22px 26px; text-align: center; min-width: 320px; max-width: 90%;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, .6);
+}
+#result h2 { color: var(--accent); font-size: 22px; margin-bottom: 8px; }
+#result p { color: var(--text); font-size: 14px; line-height: 1.7; margin-bottom: 14px; }
+#result-close { background: var(--accent); color: #231a00; font-weight: 700; border: none; padding: 9px 22px; }
+#help {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 6px 14px;
+  background: var(--panel); border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--muted);
+}
+#help .right { margin-left: auto; }
+@media (max-width: 760px) {
+  .brand p, #help .right { display: none; }
+  .brand h1 { font-size: 16px; }
+  #stats { gap: 5px; }
+  .stat { min-width: 60px; padding: 4px 7px; }
+  .stat b { font-size: 14px; }
+  #hint { white-space: normal; border-radius: 12px; }
+}
